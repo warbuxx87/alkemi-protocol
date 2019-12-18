@@ -109,7 +109,7 @@ The contract addresses deployed on `Mainnet` Mainnet:
 
 ## Documentation
 
-* [Contracts Documentation](doc/index.md)
+* [Contracts Documentation](docs/index.md)
 
 ## Issues
 
