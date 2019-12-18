@@ -21,7 +21,7 @@
 title: Alkemi Protocol Documentation
 email: hello@alkemi.ai
 description: >- # this means to ignore newlines until "baseurl:"
-  Alkemiâ€™s on-chain liquidity protocol is a non-custodial solution
+  AlkemiÕs on-chain liquidity protocol is a non-custodial solution
   for stakeholders to earn incentives on their idle crypto assets
   while providing the infrastructure required for exchanges to stabilize market prices.
 
@@ -34,7 +34,7 @@ github_username:  project-alkemi
 header_pages:
   - index.md
   - about.md
-theme: minima
+remote_theme: pmarsceill/just-the-docs
 plugins:
   - jekyll-feed
 
