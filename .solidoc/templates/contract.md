@@ -1,9 +1,3 @@
----
-layout: default
-title: {{ContractName}}
-nav_order: 3
----
-
 # {{ContractTitle}}
 
 {{ContractPath}}
@@ -11,31 +5,21 @@ nav_order: 3
 {{ContractInheritancePath}}
 {{ContractImplementations}}
 
-
-
 **{{ContractName}}**
-
 
 {{ContractDescription}}
 
-
 {{ConstructorHeading}}
-
 
 {{ConstructorDescription}}
 
-
 {{ConstructorCode}}
-
 
 {{ConstructorArgumentsHeading}}
 
-
 {{Enumerators}}
 
-
 {{Structs}}
-
 
 {{Members}}
 
@@ -44,27 +28,14 @@ nav_order: 3
 {{TableHeader}}
 {{ConstructorArguments}}
 
-
-
-
 {{ModifierTitle}}
-
 
 {{ModifierList}}
 
-
 {{AllModifiers}}
-
 
 ## Functions
 
 {{FunctionList}}
 
-
 {{AllFunctions}}
-
-
-## Contracts
-
-
-{{AllContractsAnchor}}
