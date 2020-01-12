@@ -32,9 +32,7 @@ For local development of `alkemi-protocol` you can setup the development environ
 
 ### Local development
 
-For local development it is recommended to use
-[ganache](http://truffleframework.com/ganache/) to run a local development
-chain. Using the ganache simulator no full Ethereum node is required.
+For local development it is recommended to use [ganache](http://truffleframework.com/ganache/) to run a local development chain. Using the ganache simulator no full Ethereum node is required.
 
 As a pre-requisite, you need:
 
@@ -89,13 +87,13 @@ Code style is enforced through the CI test process, builds will fail if there're
 
 The contract addresses deployed on `Rinkeby` Test Network:
 
-| Contract      | Address                                    |
-| ------------- | ------------------------------------------ |
-| AlkemiToken   | 0x4adFFe7bB8DbB140ae545B1A26f16c86bAfa295f |
-| AlkemiPrime   | ***REMOVED*** |
-| AlkemiNetwork | 0xc96275330c45D446a66068e581456F0Ec4721CBa |
-| OracleGuard   | 0x522E883A7bE0ABF63BD04Fb06e235A35732a3F54 |
-| AlkemiOracle  | 0xd2Eb3e89A0677D8F3959017FbAD99cBD729D19ED |
+| Contract      | Address                                                                                                                       |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| AlkemiToken   | [0x4adFFe7bB8DbB140ae545B1A26f16c86bAfa295f](https://rinkeby.etherscan.io/address/0x4adffe7bb8dbb140ae545b1a26f16c86bafa295f) |
+| AlkemiPrime   | [***REMOVED***](https://rinkeby.etherscan.io/address/***REMOVED***) |
+| AlkemiNetwork | [0xc96275330c45D446a66068e581456F0Ec4721CBa](https://rinkeby.etherscan.io/address/0xc96275330c45D446a66068e581456F0Ec4721CBa) |
+| OracleGuard   | [0x522E883A7bE0ABF63BD04Fb06e235A35732a3F54](https://rinkeby.etherscan.io/address/0x522E883A7bE0ABF63BD04Fb06e235A35732a3F54) |
+| AlkemiOracle  | [0xd2Eb3e89A0677D8F3959017FbAD99cBD729D19ED](https://rinkeby.etherscan.io/address/0xd2Eb3e89A0677D8F3959017FbAD99cBD729D19ED) |
 
 ### Mainnets
 
