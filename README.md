@@ -89,9 +89,13 @@ Code style is enforced through the CI test process, builds will fail if there're
 
 The contract addresses deployed on `Rinkeby` Test Network:
 
-| Contract | Address |
-| -------- | ------- |
-|          | ``      |
+| Contract      | Address                                    |
+| ------------- | ------------------------------------------ |
+| AlkemiToken   | 0x4adFFe7bB8DbB140ae545B1A26f16c86bAfa295f |
+| AlkemiPrime   | ***REMOVED*** |
+| AlkemiNetwork | 0xc96275330c45D446a66068e581456F0Ec4721CBa |
+| OracleGuard   | 0x522E883A7bE0ABF63BD04Fb06e235A35732a3F54 |
+| AlkemiOracle  | 0xd2Eb3e89A0677D8F3959017FbAD99cBD729D19ED |
 
 ### Mainnets
 
