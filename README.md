@@ -99,13 +99,17 @@ The contract addresses deployed on `Rinkeby` Test Network:
 
 ### Mainnets
 
-### Ethereum Mainnet
+#### Ethereum Mainnet
 
 The contract addresses deployed on `Mainnet` Mainnet:
 
-| Contract | Address |
-| -------- | ------- |
-|          | ``      |
+| Contract      | Address                                    |
+| ------------- | ------------------------------------------ |
+| AlkemiToken   | 0x0000000000000000000000000000000000000000 |
+| AlkemiPrime   | 0x0000000000000000000000000000000000000000 |
+| AlkemiNetwork | 0x0000000000000000000000000000000000000000 |
+| OracleGuard   | 0x0000000000000000000000000000000000000000 |
+| AlkemiOracle  | 0x0000000000000000000000000000000000000000 |
 
 ## Documentation
 
