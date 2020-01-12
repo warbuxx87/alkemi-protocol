@@ -1,7 +1,10 @@
-# Alkemi Protocol Contracts ![GitHub](https://img.shields.io/github/license/project-alkemi/alkemi-protocol) [![Build Status](https://travis-ci.com/project-alkemi/alkemi-protocol.svg?branch=master)](https://travis-ci.com/project-alkemi/alkemi-protocol)
+# Alkemi Protocol Contracts ![GitHub](https://img.shields.io/github/license/project-alkemi/alkemi-protocol) [![Build Status](https://travis-ci.com/project-alkemi/alkemi-protocol.svg?branch=master)](https://travis-ci.com/project-alkemi/alkemi-protocol) [![CircleCI](https://circleci.com/gh/project-alkemi/alkemi-protocol/tree/master.svg?style=svg)](https://circleci.com/gh/project-alkemi/alkemi-protocol/tree/master)
+![GitHub stars](https://img.shields.io/github/stars/project-alkemi/alkemi-protocol?style=social&label=star) ![GitHub forks](https://img.shields.io/github/forks/project-alkemi/alkemi-protocol?style=social&label=fork) ![GitHub watchers](https://img.shields.io/github/watchers/project-alkemi/alkemi-protocol?style=social&label=watch) ![GitHub followers](https://img.shields.io/github/followers/project-alkemi?label=follow&style=social)
 
-> Implemetation of Alkemi Protocol in Solidity.
+> Implementation of Alkemi Protocol in Solidity.
 > [alkemi.network](https://alkemi.network/)
+
+![Liquidity Dashboard](/docs/assets/liquidity-dashboard.gif)
 
 ## Table of Contents
 
@@ -26,8 +29,8 @@ For local development of `alkemi-protocol` you can setup the development environ
 
 ### Local development
 
-For local development it is recommended to use 
-[ganache](http://truffleframework.com/ganache/) to run a local development 
+For local development it is recommended to use
+[ganache](http://truffleframework.com/ganache/) to run a local development
 chain. Using the ganache simulator no full Ethereum node is required.
 
 As a pre-requisite, you need:
@@ -50,8 +53,9 @@ Compile the solidity contracts:
 ```bash
 $ npm run compile
 ```
+![](./docs/assets/alk-compile.gif)
 
-In a new terminal, launch an Ethereum RPC client, we use the default ganache-cli command to confgure and run a local development ganache:
+In a new terminal, launch an Ethereum RPC client, we use the default ganache-cli command to configure and run a local development ganache:
 
 ```bash
 $ npm run ganache
@@ -73,11 +77,11 @@ $ npm run test
 
 ### Code Linting
 
-Linting is setup for `JavaScript` with [ESLint](https://eslint.org) & Solidity with [Prettier](https://prettier.io/).
+Linting is setup for `JavaScript` with [ESLint](https://eslint.org) & Solidity with [Solhint](https://protofire.github.io/solhint/) and [Prettier](https://prettier.io/).
 
 ```bash
 # lint solidity contracts
-$ npm run lint:contracts
+$ npm run prettier:contracts
 
 # lint tests
 $ npm run lint:tests
@@ -109,7 +113,7 @@ The contract addresses deployed on `Mainnet` Mainnet:
 
 ## Documentation
 
-* [Contracts Documentation](docs/index.md)
+* [Contracts Documentation](https://project-alkemi.github.io/alkemi-protocol)
 
 ## Issues
 

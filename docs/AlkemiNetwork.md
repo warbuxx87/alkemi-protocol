@@ -1,10 +1,16 @@
+---
+layout: default
+title: AlkemiNetwork
+nav_order: 3
+---
+
 # AlkemiNetwork (AlkemiNetwork.sol)
 
 View Source: [contracts/AlkemiNetwork.sol](../contracts/AlkemiNetwork.sol)
 
 **↗ Extends: [LiquidityReserveFactory](LiquidityReserveFactory.md)**
 
-**AlkemiNetwork**
+**{{ContractName}}**
 
 This contract manage Alkemi Network on-chain process
 
@@ -12,18 +18,24 @@ This contract manage Alkemi Network on-chain process
 **Constants & Variables**
 
 ```js
-//public members
 address public owner;
+address public alkemiOracle;
+mapping(address => address[]) public providerReserves;
+mapping(address => address[]) public tokenReserves;
+uint256 public currentSettlementId;
 
-//internal members
-mapping(address => address[]) internal _providerReserves;
-mapping(address => address[]) internal _tokenReserves;
+```
 
+**Events**
+
+```js
+event ReserveCreate(address indexed reserve, address indexed liquidityProvider, address indexed beneficiary, uint256  lockingPeriod, uint256  lockingPrice, uint8  lockingPricePosition);
 ```
 
 ## Modifiers
 
 - [onlyOwner](#onlyowner)
+- [onlyAlkemiOracle](#onlyalkemioracle)
 
 ### onlyOwner
 
@@ -38,14 +50,29 @@ modifier onlyOwner() internal
 | Name        | Type           | Description  |
 | ------------- |------------- | -----|
 
+### onlyAlkemiOracle
+
+Verifies that the calles is Alkemi Oracle
+
+```js
+modifier onlyAlkemiOracle() internal
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+
 ## Functions
 
 - [()](#)
-- [createLiquidityReserve(address _beneficiary, address _asset, uint256 _lockingPeriod, uint256 _lockingPrice, uint8 _lockingPricePosition)](#createliquidityreserve)
 - [providerLiquidityReserves(address _liquidityProvider)](#providerliquidityreserves)
 - [tokenLiquidityReserves(address _asset)](#tokenliquidityreserves)
+- [createLiquidityReserve(address _linkToken, address _beneficiary, address _asset, uint256 _lockingPeriod, uint256 _lockingPrice, uint8 _lockingPricePosition)](#createliquidityreserve)
 - [setNewOwner(address _owner)](#setnewowner)
+- [setAlkemiOracle(address _oracle)](#setalkemioracle)
 - [_setOwner(address _owner)](#_setowner)
+- [_setAlkemiOracle(address _oracle)](#_setalkemioracle)
 
 ### 
 
@@ -57,28 +84,6 @@ function () public nonpayable
 
 | Name        | Type           | Description  |
 | ------------- |------------- | -----|
-
-### createLiquidityReserve
-
-Creates and initialises a new LiquidityReserve
-
-```js
-function createLiquidityReserve(address _beneficiary, address _asset, uint256 _lockingPeriod, uint256 _lockingPrice, uint8 _lockingPricePosition) public nonpayable
-```
-
-**Returns**
-
-Address of new Liquidity Reserve
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _beneficiary | address | earnings beneficiary (address(0) if the earnings goes to the current reserve address) | 
-| _asset | address | asset address | 
-| _lockingPeriod | uint256 | funds locking period | 
-| _lockingPrice | uint256 | release funds when hitting this price | 
-| _lockingPricePosition | uint8 | locking price position | 
 
 ### providerLiquidityReserves
 
@@ -118,9 +123,33 @@ liquidity reserves addresses
 | ------------- |------------- | -----|
 | _asset | address | asset address | 
 
+### createLiquidityReserve
+
+Creates and initialises a new LiquidityReserve
+
+```js
+function createLiquidityReserve(address _linkToken, address _beneficiary, address _asset, uint256 _lockingPeriod, uint256 _lockingPrice, uint8 _lockingPricePosition) public nonpayable
+returns(address)
+```
+
+**Returns**
+
+Address of new Liquidity Reserve
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _linkToken | address |  | 
+| _beneficiary | address | earnings beneficiary (address(0) if the earnings goes to the current reserve address) | 
+| _asset | address | asset address | 
+| _lockingPeriod | uint256 | funds locking period | 
+| _lockingPrice | uint256 | release funds when hitting this price | 
+| _lockingPricePosition | uint8 | locking price position | 
+
 ### setNewOwner
 
-Manager can set the address of the new Owner here
+Set new owner address
 
 ```js
 function setNewOwner(address _owner) public nonpayable onlyOwner 
@@ -131,6 +160,20 @@ function setNewOwner(address _owner) public nonpayable onlyOwner
 | Name        | Type           | Description  |
 | ------------- |------------- | -----|
 | _owner | address | Address of the new Owner | 
+
+### setAlkemiOracle
+
+Set Alkemi Oracle address
+
+```js
+function setAlkemiOracle(address _oracle) public nonpayable onlyOwner 
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _oracle | address | oracle address | 
 
 ### _setOwner
 
@@ -144,33 +187,59 @@ function _setOwner(address _owner) internal nonpayable
 | ------------- |------------- | -----|
 | _owner | address |  | 
 
+### _setAlkemiOracle
+
+```js
+function _setAlkemiOracle(address _oracle) internal nonpayable
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _oracle | address |  | 
+
 ## Contracts
 
 * [Address](Address.md)
 * [AlkemiNetwork](AlkemiNetwork.md)
-* [AlkemiSettlement](AlkemiSettlement.md)
+* [AlkemiNetworkMock](AlkemiNetworkMock.md)
+* [AlkemiOracle](AlkemiOracle.md)
 * [AlkemiSettlementMock](AlkemiSettlementMock.md)
+* [Buffer](Buffer.md)
+* [CBOR](CBOR.md)
+* [Chainlink](Chainlink.md)
+* [ChainlinkClient](ChainlinkClient.md)
+* [ChainlinkOracle](ChainlinkOracle.md)
+* [ChainlinkRequestInterface](ChainlinkRequestInterface.md)
 * [Context](Context.md)
+* [ENSInterface](ENSInterface.md)
+* [ENSResolver](ENSResolver.md)
 * [ERC20](ERC20.md)
+* [ERC20Detailed](ERC20Detailed.md)
 * [ERC20Mintable](ERC20Mintable.md)
 * [EtherTokenConstantMock](EtherTokenConstantMock.md)
+* [IAlkemiNetwork](IAlkemiNetwork.md)
 * [IAlkemiSettlement](IAlkemiSettlement.md)
 * [IAlkemiToken](IAlkemiToken.md)
 * [IERC20](IERC20.md)
 * [ILiquidityReserve](ILiquidityReserve.md)
-* [ILiquidityReserveManager](ILiquidityReserveManager.md)
+* [ILiquidityReserveFactory](ILiquidityReserveFactory.md)
 * [IOracle](IOracle.md)
 * [IOracleGuard](IOracleGuard.md)
+* [LinkTokenInterface](LinkTokenInterface.md)
+* [LinkTokenReceiver](LinkTokenReceiver.md)
 * [LiquidityReserve](LiquidityReserve.md)
 * [LiquidityReserveFactory](LiquidityReserveFactory.md)
-* [LiquidityReserveManager](LiquidityReserveManager.md)
 * [LiquidityReserveState](LiquidityReserveState.md)
 * [Migrations](Migrations.md)
 * [MinterRole](MinterRole.md)
 * [Oracle](Oracle.md)
 * [OracleGuard](OracleGuard.md)
+* [OracleInterface](OracleInterface.md)
+* [Ownable](Ownable.md)
+* [PointerInterface](PointerInterface.md)
 * [Roles](Roles.md)
 * [SafeERC20](SafeERC20.md)
 * [SafeMath](SafeMath.md)
-* [Token](Token.md)
 * [TokenMock](TokenMock.md)

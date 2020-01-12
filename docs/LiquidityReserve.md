@@ -1,10 +1,16 @@
+---
+layout: default
+title: LiquidityReserve
+nav_order: 3
+---
+
 # LiquidityReserve (LiquidityReserve.sol)
 
 View Source: [contracts/liquidity-reserve/LiquidityReserve.sol](../contracts/liquidity-reserve/LiquidityReserve.sol)
 
-**↗ Extends: [LiquidityReserveState](LiquidityReserveState.md)**
+**↗ Extends: [ChainlinkClient](ChainlinkClient.md), [LiquidityReserveState](LiquidityReserveState.md)**
 
-**LiquidityReserve**
+**{{ContractName}}**
 
 Base layer functionality for the Liquidity Reserve
 
@@ -24,6 +30,7 @@ enum PriceLockout {
 ```js
 //internal members
 address internal constant ETH;
+uint256 internal _amountToWithdraw;
 
 //public members
 address public asset;
@@ -33,6 +40,8 @@ uint256 public lockingPrice;
 uint256 public totalBalance;
 uint256 public deposited;
 uint256 public earned;
+uint256 public oraclePrice;
+uint256 public lastPriceCheck;
 uint8 public lockingPricePosition;
 bool public isDepositable;
 
@@ -41,58 +50,45 @@ bool public isDepositable;
 **Events**
 
 ```js
-event ReserveCreate(address indexed liquidityProvider, address indexed beneficiary, uint256  lockingPeriod, uint256  lockingPrice, uint8  lockingPricePosition);
 event ReserveDeposit(address indexed token, address indexed sender, uint256  amount);
 event ReserveWithdraw(address indexed token, address indexed withdrawer, uint256  amount);
 event ReserveApprove(address indexed token, address indexed to, uint256  amount);
 event ReserveTransfer(address indexed token, address indexed to, uint256  amount);
+event PriceUnlock(uint256  lockingPrice, uint256  oraclePrice, uint256  lockingPricePosition);
 ```
-
-## Modifiers
-
-- [onlyUnlocked](#onlyunlocked)
-
-### onlyUnlocked
-
-Throws if locking conditions are still valid
-
-```js
-modifier onlyUnlocked(address _token) internal
-```
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _token | address |  | 
 
 ## Functions
 
-- [(address _liquidityProvider, address _alkemiNetwork, address _beneficiary, address _asset, uint256 _lockingPeriod, uint256 _lockingPrice, uint8 _lockingPricePosition)](#)
+- [(address _link, address _liquidityProvider, address _alkemiNetwork, address _beneficiary, address _asset, uint256 _lockingPeriod, uint256 _lockingPrice, uint8 _lockingPricePosition)](#)
 - [isActive()](#isactive)
-- [deposit(uint256 _value)](#deposit)
-- [withdraw(uint256 _value)](#withdraw)
-- [_deposit(address _token, uint256 _value)](#_deposit)
-- [_withdraw(address _token, uint256 _value)](#_withdraw)
-- [transferEth(address payable _to, uint256 _value)](#transfereth)
-- [earn(uint256 _value)](#earn)
-- [isUnlocked(address _token)](#isunlocked)
-- [getTokenPrice(address _token)](#gettokenprice)
 - [balance(address _token)](#balance)
 - [isBeneficiary()](#isbeneficiary)
+- [details()](#details)
+- [getChainlinkToken()](#getchainlinktoken)
+- [deposit(uint256 _value)](#deposit)
+- [withdraw(uint256 _value, address _oracle, bytes32 _jobId, string _sym, string _market, uint256 _oraclePayment)](#withdraw)
+- [transferFromReserve(address payable _to, uint256 _value)](#transferfromreserve)
+- [earn(uint256 _value)](#earn)
+- [extendLockingPeriod(uint256 _newPeriod)](#extendlockingperiod)
+- [requestAssetPrice(address _oracle, bytes32 _jobId, string _sym, string _market, uint256 _oraclePayment)](#requestassetprice)
+- [fulfill(bytes32 _requestId, uint256 _price)](#fulfill)
+- [withdrawLink()](#withdrawlink)
+- [_deposit(address _token, uint256 _value)](#_deposit)
+- [_withdraw(address payable _recepient, address _token, uint256 _value)](#_withdraw)
 
 ### 
 
 constructor
 
 ```js
-function (address _liquidityProvider, address _alkemiNetwork, address _beneficiary, address _asset, uint256 _lockingPeriod, uint256 _lockingPrice, uint8 _lockingPricePosition) public nonpayable LiquidityReserveState 
+function (address _link, address _liquidityProvider, address _alkemiNetwork, address _beneficiary, address _asset, uint256 _lockingPeriod, uint256 _lockingPrice, uint8 _lockingPricePosition) public nonpayable LiquidityReserveState 
 ```
 
 **Arguments**
 
 | Name        | Type           | Description  |
 | ------------- |------------- | -----|
+| _link | address |  | 
 | _liquidityProvider | address | liquidity provider address | 
 | _alkemiNetwork | address | Alkemi Network contract address | 
 | _beneficiary | address | earnings beneficiary (address(0) if the earnings goes to the current reserve address) | 
@@ -114,123 +110,6 @@ returns(bool)
 
 | Name        | Type           | Description  |
 | ------------- |------------- | -----|
-
-### deposit
-
-this function can only be called by the liquidity provider or by the settlement contract
-
-```js
-function deposit(uint256 _value) external payable onlyPermissioned 
-```
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _value | uint256 | Amount of tokens being transferred | 
-
-### withdraw
-
-this function can only be called by the liquidity provider or by the settlement contract
-
-```js
-function withdraw(uint256 _value) external nonpayable onlyPermissioned 
-```
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _value | uint256 | Amount of tokens being transferred | 
-
-### _deposit
-
-```js
-function _deposit(address _token, uint256 _value) internal nonpayable
-```
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _token | address |  | 
-| _value | uint256 |  | 
-
-### _withdraw
-
-```js
-function _withdraw(address _token, uint256 _value) internal nonpayable onlyUnlocked 
-```
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _token | address |  | 
-| _value | uint256 |  | 
-
-### transferEth
-
-can only be called from the Alkemi Network contract when ETH are locked
-
-```js
-function transferEth(address payable _to, uint256 _value) external nonpayable onlyAlkemi 
-```
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _to | address payable | recepient address | 
-| _value | uint256 | value to send | 
-
-### earn
-
-can only be called from Alkemi Network contract
-
-```js
-function earn(uint256 _value) external nonpayable onlyAlkemi 
-```
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _value | uint256 |  | 
-
-### isUnlocked
-
-Returns true if one of the liquidity provder's conditions are valid
-
-```js
-function isUnlocked(address _token) public view
-returns(bool)
-```
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _token | address |  | 
-
-### getTokenPrice
-
-Return token price from settlement contract
-
-```js
-function getTokenPrice(address _token) internal view
-returns(uint256)
-```
-
-**Returns**
-
-token price
-
-**Arguments**
-
-| Name        | Type           | Description  |
-| ------------- |------------- | -----|
-| _token | address | token address | 
 
 ### balance
 
@@ -265,33 +144,228 @@ returns(bool)
 | Name        | Type           | Description  |
 | ------------- |------------- | -----|
 
+### details
+
+Get reserve details
+
+```js
+function details() public view
+returns(address, uint256, uint256, uint256, uint256, uint256)
+```
+
+**Returns**
+
+asset address, locking period, locking price, total balance, deposited amount, earned amount
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+
+### getChainlinkToken
+
+Returns the address of the LINK token
+
+```js
+function getChainlinkToken() public view
+returns(address)
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+
+### deposit
+
+Deposit `_value` to the reserve
+
+```js
+function deposit(uint256 _value) external payable onlyPermissioned 
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _value | uint256 | Amount of tokens being transferred | 
+
+### withdraw
+
+Withdraw `_value` from the reserve
+
+```js
+function withdraw(uint256 _value, address _oracle, bytes32 _jobId, string _sym, string _market, uint256 _oraclePayment) external nonpayable onlyPermissioned 
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _value | uint256 | Amount of tokens being transferred | 
+| _oracle | address | oracle address | 
+| _jobId | bytes32 | oracle job id | 
+| _sym | string | asset symbol | 
+| _market | string | market currency needed | 
+| _oraclePayment | uint256 | amount of Link tokens for node | 
+
+### transferFromReserve
+
+Transfer asset from reserve to a specific address
+
+```js
+function transferFromReserve(address payable _to, uint256 _value) external nonpayable onlyAlkemi 
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _to | address payable | recepient address | 
+| _value | uint256 | value to send | 
+
+### earn
+
+increment reserve earning
+
+```js
+function earn(uint256 _value) external nonpayable onlyAlkemi 
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _value | uint256 |  | 
+
+### extendLockingPeriod
+
+extend reserve locking period
+
+```js
+function extendLockingPeriod(uint256 _newPeriod) external nonpayable onlyPermissioned 
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _newPeriod | uint256 |  | 
+
+### requestAssetPrice
+
+send request to Chainlink nodes to get asset price
+
+```js
+function requestAssetPrice(address _oracle, bytes32 _jobId, string _sym, string _market, uint256 _oraclePayment) public nonpayable
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _oracle | address | oracle address | 
+| _jobId | bytes32 | oracle job id | 
+| _sym | string | asset symbol | 
+| _market | string | market currency needed | 
+| _oraclePayment | uint256 | amount of Link tokens for node | 
+
+### fulfill
+
+update asset price and process withdraw
+
+```js
+function fulfill(bytes32 _requestId, uint256 _price) public nonpayable recordChainlinkFulfillment 
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _requestId | bytes32 | chainlink request id | 
+| _price | uint256 | returned price | 
+
+### withdrawLink
+
+Allows the owner to withdraw any LINK balance on the contract
+
+```js
+function withdrawLink() public nonpayable onlyPermissioned 
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+
+### _deposit
+
+```js
+function _deposit(address _token, uint256 _value) internal nonpayable
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _token | address |  | 
+| _value | uint256 |  | 
+
+### _withdraw
+
+```js
+function _withdraw(address payable _recepient, address _token, uint256 _value) internal nonpayable
+```
+
+**Arguments**
+
+| Name        | Type           | Description  |
+| ------------- |------------- | -----|
+| _recepient | address payable |  | 
+| _token | address |  | 
+| _value | uint256 |  | 
+
 ## Contracts
 
 * [Address](Address.md)
 * [AlkemiNetwork](AlkemiNetwork.md)
-* [AlkemiSettlement](AlkemiSettlement.md)
+* [AlkemiNetworkMock](AlkemiNetworkMock.md)
+* [AlkemiOracle](AlkemiOracle.md)
 * [AlkemiSettlementMock](AlkemiSettlementMock.md)
+* [Buffer](Buffer.md)
+* [CBOR](CBOR.md)
+* [Chainlink](Chainlink.md)
+* [ChainlinkClient](ChainlinkClient.md)
+* [ChainlinkOracle](ChainlinkOracle.md)
+* [ChainlinkRequestInterface](ChainlinkRequestInterface.md)
 * [Context](Context.md)
+* [ENSInterface](ENSInterface.md)
+* [ENSResolver](ENSResolver.md)
 * [ERC20](ERC20.md)
+* [ERC20Detailed](ERC20Detailed.md)
 * [ERC20Mintable](ERC20Mintable.md)
 * [EtherTokenConstantMock](EtherTokenConstantMock.md)
+* [IAlkemiNetwork](IAlkemiNetwork.md)
 * [IAlkemiSettlement](IAlkemiSettlement.md)
 * [IAlkemiToken](IAlkemiToken.md)
 * [IERC20](IERC20.md)
 * [ILiquidityReserve](ILiquidityReserve.md)
-* [ILiquidityReserveManager](ILiquidityReserveManager.md)
+* [ILiquidityReserveFactory](ILiquidityReserveFactory.md)
 * [IOracle](IOracle.md)
 * [IOracleGuard](IOracleGuard.md)
+* [LinkTokenInterface](LinkTokenInterface.md)
+* [LinkTokenReceiver](LinkTokenReceiver.md)
 * [LiquidityReserve](LiquidityReserve.md)
 * [LiquidityReserveFactory](LiquidityReserveFactory.md)
-* [LiquidityReserveManager](LiquidityReserveManager.md)
 * [LiquidityReserveState](LiquidityReserveState.md)
 * [Migrations](Migrations.md)
 * [MinterRole](MinterRole.md)
 * [Oracle](Oracle.md)
 * [OracleGuard](OracleGuard.md)
+* [OracleInterface](OracleInterface.md)
+* [Ownable](Ownable.md)
+* [PointerInterface](PointerInterface.md)
 * [Roles](Roles.md)
 * [SafeERC20](SafeERC20.md)
 * [SafeMath](SafeMath.md)
-* [Token](Token.md)
 * [TokenMock](TokenMock.md)
