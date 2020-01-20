@@ -87,13 +87,13 @@ Code style is enforced through the CI test process, builds will fail if there're
 
 The contract addresses deployed on `Rinkeby` Test Network:
 
-| Contract                                                                                  | Address                                                                                                                       |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| AlkemiToken(https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/65962360/IAlkemiToken)    | [0x4adFFe7bB8DbB140ae545B1A26f16c86bAfa295f](https://rinkeby.etherscan.io/address/0x4adffe7bb8dbb140ae545b1a26f16c86bafa295f) |
-| AlkemiPrime                                                                               | [***REMOVED***](https://rinkeby.etherscan.io/address/***REMOVED***) |
-| AlkemiNetwork(https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/65995112/AlkemiNetwork) | [0xc96275330c45D446a66068e581456F0Ec4721CBa](https://rinkeby.etherscan.io/address/0xc96275330c45D446a66068e581456F0Ec4721CBa) |
-| OracleGuard(https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/65962384/OracleGuard)     | [0x522E883A7bE0ABF63BD04Fb06e235A35732a3F54](https://rinkeby.etherscan.io/address/0x522E883A7bE0ABF63BD04Fb06e235A35732a3F54) |
-| AlkemiOracle(https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/66028473/AlkemiOracle)   | [0xd2Eb3e89A0677D8F3959017FbAD99cBD729D19ED](https://rinkeby.etherscan.io/address/0xd2Eb3e89A0677D8F3959017FbAD99cBD729D19ED) |
+| Contract                                                                                    | Address                                                                                                                       |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| [AlkemiToken](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/65962360/IAlkemiToken)    | [0x4adFFe7bB8DbB140ae545B1A26f16c86bAfa295f](https://rinkeby.etherscan.io/address/0x4adffe7bb8dbb140ae545b1a26f16c86bafa295f) |
+| AlkemiPrime                                                                                 | [***REMOVED***](https://rinkeby.etherscan.io/address/***REMOVED***) |
+| [AlkemiNetwork](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/65995112/AlkemiNetwork) | [0xc96275330c45D446a66068e581456F0Ec4721CBa](https://rinkeby.etherscan.io/address/0xc96275330c45D446a66068e581456F0Ec4721CBa) |
+| [OracleGuard](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/65962384/OracleGuard)     | [0x522E883A7bE0ABF63BD04Fb06e235A35732a3F54](https://rinkeby.etherscan.io/address/0x522E883A7bE0ABF63BD04Fb06e235A35732a3F54) |
+| [AlkemiOracle](https://alkemi.atlassian.net/wiki/spaces/ARCH/pages/66028473/AlkemiOracle)   | [0xd2Eb3e89A0677D8F3959017FbAD99cBD729D19ED](https://rinkeby.etherscan.io/address/0xd2Eb3e89A0677D8F3959017FbAD99cBD729D19ED) |
 
 ### Mainnets
 
